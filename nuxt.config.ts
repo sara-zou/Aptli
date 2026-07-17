@@ -9,6 +9,8 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     'nuxt-auth-utils'
   ],
+  
+  nitro: { preset: 'cloudflare-pages' },
 
   devtools: {
     enabled: true

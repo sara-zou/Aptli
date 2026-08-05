@@ -5,8 +5,6 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxt/test-utils',
     '@nuxtjs/google-fonts',
-    '@nuxtjs/eslint-module',
-    '@nuxtjs/tailwindcss',
     'nuxt-auth-utils'
   ],
   

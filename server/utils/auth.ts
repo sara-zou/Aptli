@@ -3,7 +3,7 @@ import { useDb } from './db';
 import type { H3Event } from 'h3';
 import { eq } from 'drizzle-orm'
 
-const getUserId = async (event:H3Event, username: string) => {
+export const getUserId = async (event:H3Event, username: string) => {
     const db = useDb(event)
     const [user] = await db.select({ id: usersTable.id })
                    .from(usersTable)
@@ -17,7 +17,7 @@ const getUserId = async (event:H3Event, username: string) => {
 }
 
 //** */
-const validatePassword = async (event:H3Event, id:any, password:string) => {
+export const validatePassword = async (event:H3Event, id:any, password:string) => {
     const db = useDb(event)
     const [user] = await db.select({ password: usersTable.password })
                    .from(usersTable)

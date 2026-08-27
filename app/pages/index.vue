@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
 import AppLogo from "../components/AppLogo.vue";
+import search from "../components/Search.vue";
 
 onMounted( () => {
   console.log("hello")
@@ -17,9 +17,12 @@ const horses = ref("horse")
     <br />
 
     <UButton @click="$router.push('/auth/login')"
-        label="login" 
+      label="login" 
         color="secondary" 
         variant="outline">Login</UButton>
+    <br />
+    fuzzy search
+    <search />
     <br />
     Here is an injection from <a href="https://test.aptli.io/" style="text-decoration: underline;">Aptli</a>
 

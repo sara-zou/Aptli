@@ -1,11 +1,18 @@
 <script setup>
-const { loggedIn, user, session, fetch, clear, openInPopup } = useUserSession()
+const { fetch: refreshSession, openInPopup } = useUserSession()
 
 const username = ref()
 const password = ref()
 const error = ref('')
 
-const submitLogin =  () => {
+const submitLogin = async () => {
+
+  error.value = ''
+
+  if (!username.value || !password.value) {
+    error.value = 'Username or password cannot be empty'
+    return
+  }
 
     console.log(
         "username",
@@ -14,16 +21,21 @@ const submitLogin =  () => {
         password.value,
     )
 //*** */
-    const result = $fetch('api/auth/login', 
-    {method:'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({username, password})
+try{
+    await $fetch('/api/auth/login', 
+    {method:'POST', 
+    body: {login: username.value,
+        password: password.value}
 
 },  )
 
-if(!username.value || !password.value){
-    error.value = 'Username or password empty';
-    return;
-  }
+  await refreshSession()
+  alert('Login successful')
+} catch(err){
+  error.value = err.data?.statusMessage || 'Login failed'
+
+}
+
 }
  
 </script>

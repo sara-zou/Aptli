@@ -3,6 +3,7 @@
 import { useDb } from '../../utils/db';
 import type { H3Event } from 'h3';
 import { eq } from 'drizzle-orm'
+import { usersTable } from '../../utils/schemas/auth';
 
 const getUserId = async (event:H3Event, username: string) => {
     const db = useDb(event)
@@ -11,7 +12,7 @@ const getUserId = async (event:H3Event, username: string) => {
                    .where(eq(usersTable.name, username))
 
     if(!user){
-        throw new Error("no user found")
+        throw createError({ statusCode: 401, statusMessage: 'No user found' })
     }
     return user.id
 }
@@ -44,11 +45,15 @@ export default defineEventHandler(async (event) => {
     const login = body.login
     const password = body.password
 
-    const id = getUserId(event, login)
-    const validatedPassword = validatePassword(event, id, password)
+    if (!login || !password) {
+        throw createError({ statusCode: 400, statusMessage: 'Username and password required' })
+      }
+
+    const id = await getUserId(event, login)
+    const validatedPassword = await validatePassword(event, id, password)
 
     if (!validatedPassword) {
-        return {message:"bad password", code:302}
+        throw createError({ statusCode: 401, statusMessage: 'Invalid username or password' })
     }
 
     await setUserSession(event, {

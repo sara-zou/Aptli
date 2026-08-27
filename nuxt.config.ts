@@ -5,7 +5,8 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxt/test-utils',
     '@nuxtjs/google-fonts',
-    'nuxt-auth-utils'
+    'nuxt-auth-utils',
+    'nitro-cloudflare-dev'
   ],
   
   nitro: { preset: 'cloudflare-pages' },
